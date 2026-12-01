@@ -6,6 +6,7 @@ import Map, {
   NavigationControl,
   Popup,
 } from "react-map-gl/maplibre";
+import { setWorkerUrl } from "maplibre-gl";
 import {
   useIsTouchDevice,
   useIconMarkers,
@@ -17,6 +18,12 @@ import { MAP_SETTINGS_DEFAULT, SHOW_MARKERS_ZOOM_LEVEL } from "./settings";
 import IconLabel from "../IconLabel";
 import { FaExpand } from "react-icons/fa";
 import "maplibre-gl/dist/maplibre-gl.css";
+
+// MapLibre v6 loads its worker as a real ESM URL; Next/Turbopack needs an
+// explicit worker path or the browser gets HTML (MIME type error).
+setWorkerUrl(
+  new URL("maplibre-gl/dist/maplibre-gl-worker.mjs", import.meta.url).toString(),
+);
 
 export default function MapComponent({
   geojson,
